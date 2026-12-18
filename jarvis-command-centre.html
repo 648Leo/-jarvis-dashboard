@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061321">
+<title>J.A.R.V.I.S. — Command Centre</title>
+<style>
+:root{color-scheme:dark;--bg:#061321;--panel:#0b2235;--line:#174766;--cyan:#69d9ff;--muted:#8ab5ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 28%,#123c5b 0,#071a2a 38%,#040c15 78%);color:#e4f7ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:520px;margin:auto;padding:22px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.brand{font-size:27px;letter-spacing:4px;color:var(--cyan);font-weight:700}.sub{font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-top:5px}.status{border:1px solid #1c805f;color:#72edbd;border-radius:20px;padding:6px 10px;font-size:10px;letter-spacing:1px}
+.core-wrap{display:grid;place-items:center;padding:36px 0 25px}.core{width:190px;height:190px;border:1px solid #4dbde9;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 22px #1689c866,inset 0 0 25px #1689c844;position:relative;animation:pulse 4s infinite}.core:before,.core:after{content:"";position:absolute;border:1px solid #3a9dce;border-radius:50%;inset:13px}.core:after{inset:-10px;border-style:dashed;opacity:.55;animation:spin 24s linear infinite}.inner{width:132px;height:132px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1c648a,#0a263e 70%);font-size:46px;text-shadow:0 0 18px var(--cyan);box-shadow:0 0 24px #45caff66}.core-label{text-align:center;color:var(--cyan);font-weight:700;letter-spacing:3px;margin-top:18px}.small{text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:7px}
+.panel{background:#0a2032d9;border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 8px 28px #0003}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:1.7px;font-weight:700}.greeting{font-size:21px;margin:9px 0 5px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#0a2032;border:1px solid var(--line);border-radius:13px;padding:14px;min-height:92px}.ico{font-size:22px;color:var(--cyan)}.tile strong{display:block;margin:7px 0 3px;font-size:14px}.tile span{font-size:11px;color:var(--muted)}
+select,button{width:100%;border-radius:10px;padding:13px;background:#071a29;color:#e4f7ff;border:1px solid #286080;font:inherit}button{background:linear-gradient(100deg,#12628b,#0b3c60);border:1px solid #4ab8e7;font-weight:650;margin-top:10px}button:active{transform:scale(.99)}.reply{font-size:13px;color:#b8eaff;min-height:36px;margin-top:12px;line-height:1.45}
+footer{text-align:center;color:#547f9a;font-size:9px;letter-spacing:1.5px;margin-top:22px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 35px #1689c899,inset 0 0 35px #1689c866}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div></div><div class="status">● ONLINE</div></header>
+<section class="core-wrap"><div><div class="core"><div class="inner">✧</div></div><div class="core-label">JARVIS CORE</div><div class="small">INTERFACE READY · DEMO MODE</div></div></section>
+<section class="panel"><div class="eyebrow">SYSTEM MESSAGE</div><div class="greeting">Good day, Sir.</div><div class="muted">Your command centre is ready. Connect voice and iPhone automations in the next build stages.</div></section>
+<section class="grid">
+<div class="tile"><div class="ico">◉</div><strong>Voice</strong><span>Connect ChatGPT Voice</span></div>
+<div class="tile"><div class="ico">▦</div><strong>Schedule</strong><span>Calendar integration pending</span></div>
+<div class="tile"><div class="ico">☼</div><strong>Environment</strong><span>Weather integration pending</span></div>
+<div class="tile"><div class="ico">ϟ</div><strong>Automation</strong><span>Shortcuts integration pending</span></div>
+</section>
+<section class="panel"><div class="eyebrow">COMMAND CENTRE · DEMO</div><p class="muted">Choose a sample command to test the dashboard display. These demo commands do not control your iPhone yet.</p>
+<select id="command"><option>System status</option><option>Prepare my day</option><option>Enter focus mode</option><option>Good night, JARVIS</option></select>
+<button onclick="runCommand()">Run demo command</button><div id="reply" class="reply" aria-live="polite">Awaiting command, Sir.</div></section>
+<footer>J.A.R.V.I.S. UI PROTOTYPE · VERSION 0.1</footer>
+</main>
+<script>
+function runCommand(){const c=document.getElementById('command').value;document.getElementById('reply').textContent='Command received: "'+c+'". Demo only — no iPhone action has been executed.';}
+</script></body></html>
